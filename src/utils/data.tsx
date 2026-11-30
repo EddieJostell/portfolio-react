@@ -7,17 +7,18 @@ export interface SkillsItem {
 }
 
 export const SkillsInfo: SkillsItem[] = [
-  { id: 0, skill: 'HTML/CSS' },
-  { id: 1, skill: 'JAVASCRIPT' },
-  { id: 2, skill: 'REACT' },
-  { id: 3, skill: 'TYPESCRIPT' },
-  { id: 4, skill: 'EPISERVER / CMS' },
-  { id: 5, skill: 'SASS/LESS' },
-  { id: 6, skill: 'SEMANTIC-UI-REACT' },
-  { id: 7, skill: 'BOOTSTRAP' },
-  { id: 8, skill: 'MATERIAL-UI' },
-  { id: 9, skill: 'FRAMER-MOTION' },
-  { id: 10, skill: 'STYLED-COMPONENTS' },
+  { id: 0, skill: 'HTML5' },
+  { id: 1, skill: 'CSS3' },
+  { id: 2, skill: 'JAVASCRIPT' },
+  { id: 3, skill: 'REACT' },
+  { id: 4, skill: 'TYPESCRIPT' },
+  { id: 5, skill: 'EPISERVER / CMS' },
+  { id: 6, skill: 'SASS/LESS' },
+  { id: 7, skill: 'SEMANTIC-UI-REACT' },
+  { id: 8, skill: 'BOOTSTRAP' },
+  { id: 9, skill: 'MATERIAL-UI' },
+  { id: 10, skill: 'FRAMER-MOTION' },
+  { id: 11, skill: 'STYLED-COMPONENTS' },
 ];
 
 export interface SocialMediaLink {
