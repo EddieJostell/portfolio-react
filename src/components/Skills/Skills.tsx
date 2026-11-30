@@ -3,15 +3,11 @@ import styled from '@emotion/styled';
 import { SkillsItem } from '../../utils/data';
 import { useSkills } from '../../utils/siteData';
 import { Header } from '../Header/Header';
+import { Settings } from 'react-feather';
 
 const SkillsSection = styled('div')({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  gap: '15px',
   zIndex: 1,
   fontFamily: 'Goldman',
-  flexGrow: 1,
   paddingTop: '20px',
   width: '100%',
 });
@@ -24,39 +20,41 @@ const SkillsTitle = styled(Header)({
   },
 });
 
-const SkillsList = styled('ul')({
-  display: 'grid',
-  gridTemplateColumns: 'repeat(1, minmax(100%))',
-  gap: '0px 50px',
-  padding: '0px',
-  overflow: 'hidden',
-  margin: '20px 0px 0px',
+const SkillHeaderWrapper = styled('div')({
+  marginBottom: '20px',
+  display: 'flex',
+  alignItems: 'center',
+  flexDirection: 'row',
+  gap: '10px',
+});
 
-  '@media (min-width: 1100px)': {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(2, minmax(250px, 200px))',
-    gap: '0px 50px',
-    padding: '0px',
-    overflow: 'hidden',
-    margin: '20px 0px 0px',
-  },
+const SkillsList = styled('ul')({
+  //margin: '20px 0px 0px',
+  width: '100%',
+  padding: '0px',
+  listStyle: 'none',
+  display: 'flex',
+  flexWrap: 'wrap',
+  /* '@media (min-width: 1100px)': {
+   
+  }, */
 });
 
 const SkillsListItem = styled('li')({
-  width: '100%',
-  position: 'relative',
-  marginBottom: '10px',
-  paddingLeft: '20px',
-  fontSize: '20px',
-  color: '#fff',
-  listStyleType: 'none',
+  width: '150px',
+  height: '150px',
+  //position: 'relative',
 
-  '&::before': {
-    content: "'▹'",
-    color: '#d90429',
-    position: 'absolute',
-    left: 0,
-  },
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  margin: '10px 10px 10px 0',
+  padding: '0px',
+  fontSize: '14px',
+  color: '#fff',
+  borderRadius: '50%',
+  border: '1px solid #d90429',
+  textAlign: 'center',
 });
 
 export const Skills: FC = () => {
@@ -64,17 +62,18 @@ export const Skills: FC = () => {
 
   const showSkills = () => {
     return skills.map((skill: SkillsItem) => (
-      <SkillsListItem key={skill.skill}>{skill.skill}</SkillsListItem>
+      <SkillsListItem key={skill.skill}>
+        <span>{skill.skill}</span>
+      </SkillsListItem>
     ));
   };
 
   return (
     <SkillsSection>
-      <SkillsTitle
-        title='Here are a few technologies I’ve been working with'
-        size='h3'
-        color='red'
-      />
+      <SkillHeaderWrapper>
+        <Settings color='#d90429' />
+        <SkillsTitle title='SKILLS' size='h3' color='red' />
+      </SkillHeaderWrapper>
       <SkillsList>{showSkills()}</SkillsList>
     </SkillsSection>
   );
