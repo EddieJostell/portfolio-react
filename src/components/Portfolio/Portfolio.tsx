@@ -9,12 +9,15 @@ import { PortfolioContent } from './PortfolioContent/PortfolioContent';
 import { ProjectArchive } from './ProjectArchive/ProjectArchive';
 import { Header } from '../Header/Header';
 import { useMediaQuery } from '../../utils/hooks';
+import { Code } from 'react-feather';
 
-const PortfolioSection = styled('section')({
+const PortfolioSection = styled('section', {
+  shouldForwardProp: (prop) => !prop.startsWith('$'),
+})<{ $expanded: boolean }>(({ $expanded }) => ({
   color: '#edf2f4',
-  minHeight: '100vh',
+  minHeight: $expanded ? '100vh' : 'auto',
   boxSizing: 'border-box',
-});
+}));
 
 const PortfolioWrapper = styled('div')({
   position: 'relative',
@@ -35,6 +38,21 @@ const BgTitle = styled(motion.div)({
   '@media (min-width: 1100px)': {
     fontSize: '190px',
   },
+});
+
+const PortfolioHeaderWrapper = styled('div')({
+  marginBottom: '20px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexDirection: 'row',
+  gap: '10px',
+});
+
+const PortfolioListTitle = styled(Header)({
+  color: '#d90429',
+  fontSize: '2rem',
+  width: 'auto',
 });
 
 const PortfolioList = styled('ul')({
@@ -103,7 +121,7 @@ export const Portfolio: FC = () => {
   }, [showArchive]);
 
   return (
-    <PortfolioSection id='portfolio'>
+    <PortfolioSection id='portfolio' $expanded={showArchive}>
       <Container>
         <PortfolioWrapper>
           {mobileMaxWidth && (
@@ -111,7 +129,15 @@ export const Portfolio: FC = () => {
               MY PROJECTS
             </BgTitle>
           )}
-          <Header title='Projects' size='h2' fullWidth color='red' textCenter />
+          <PortfolioHeaderWrapper>
+            <Code color='#d90429' size={40} />
+            <PortfolioListTitle
+              title='Projects'
+              size='h2'
+              fullWidth
+              textCenter
+            />
+          </PortfolioHeaderWrapper>
           <PortfolioList>
             {featuredProjects.map((port: PortfolioItem) => (
               <PortfolioContent
