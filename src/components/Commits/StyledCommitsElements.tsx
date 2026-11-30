@@ -10,11 +10,20 @@ export const StyledCommitsSection = styled('section')({
   },
 });
 
+export const StyledCommitsHeaderWrapper = styled('div')({
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '10px',
+});
+
 export const StyledCommitsHeading = styled('h2')({
   fontFamily: 'Goldman, Helvetica, Arial, sans-serif',
   fontSize: '2rem',
   marginBottom: '24px',
   textAlign: 'center',
+  color: '#d90429',
 });
 
 export const StyledCommitList = styled('ul')({

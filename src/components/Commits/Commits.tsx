@@ -10,7 +10,9 @@ import {
   StyledCommitMeta,
   StyledCommitNote,
   StyledCommitsStatus,
+  StyledCommitsHeaderWrapper,
 } from './StyledCommitsElements';
+import { GitCommit } from 'react-feather';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -54,9 +56,12 @@ export const Commits: FC = () => {
 
   return (
     <StyledCommitsSection id='commits' aria-labelledby='commits-heading'>
-      <StyledCommitsHeading id='commits-heading'>
-        Selected Commits
-      </StyledCommitsHeading>
+      <StyledCommitsHeaderWrapper>
+        <GitCommit color='#d90429' size={40} />
+        <StyledCommitsHeading id='commits-heading'>
+          Selected Commits
+        </StyledCommitsHeading>
+      </StyledCommitsHeaderWrapper>
 
       {status === 'loading' && (
         <StyledCommitsStatus role='status'>
