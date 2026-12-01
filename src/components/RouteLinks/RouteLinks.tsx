@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Route } from 'react-router-dom';
+import { Route } from 'react-router';
 import { useRoutes } from '../../utils/siteData';
 
 const RouteLinks = () => {
