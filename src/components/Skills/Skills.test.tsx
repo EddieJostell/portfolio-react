@@ -15,7 +15,7 @@ describe('Skills', () => {
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: 'Here are a few technologies I’ve been working with',
+        name: 'SKILLS',
       }),
     ).toBeInTheDocument();
 
@@ -27,26 +27,25 @@ describe('Skills', () => {
 
     const root = container.firstElementChild as HTMLElement;
     expect(getComputedStyle(root)).toMatchObject({
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '15px',
+      paddingTop: '20px',
       width: '100%',
     });
     expect(getComputedStyle(list)).toMatchObject({
-      display: 'grid',
+      display: 'flex',
+      flexWrap: 'wrap',
       padding: '0px',
-      overflow: 'hidden',
-      marginTop: '20px',
+      listStyle: 'none',
     });
 
     expect(
       getComputedStyle(list.firstElementChild as HTMLElement),
     ).toMatchObject({
-      position: 'relative',
-      paddingLeft: '20px',
-      fontSize: '20px',
+      display: 'flex',
+      width: '150px',
+      height: '150px',
+      fontSize: '14px',
       color: 'rgb(255, 255, 255)',
-      listStyleType: 'none',
+      borderRadius: '50%',
     });
   });
 });
