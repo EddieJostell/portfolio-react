@@ -6,7 +6,7 @@ import {
   waitFor,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ContactForm } from './ContactForm';
 import { sendEmailProd } from './helpers/sendEmailProd';
 
@@ -25,8 +25,13 @@ const fillContactForm = async (
 };
 
 describe('ContactForm', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_EMAILJS_FAKE', 'false');
+  });
+
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllEnvs();
     vi.mocked(sendEmailProd).mockReset();
   });
 
@@ -107,8 +112,7 @@ describe('ContactForm', () => {
     );
   });
 
-  // TODO: Unskip when ContactForm calls sendEmailProd again instead of the ThankYouPage dev stub.
-  it.skip('shows loading and the thank-you page after a valid submission', async () => {
+  it('shows loading and the thank-you page after a valid submission', async () => {
     vi.mocked(sendEmailProd).mockImplementation((_form, dispatch) => {
       setTimeout(() => dispatch({ type: 'SUCCESS' }), 50);
     });
@@ -146,8 +150,24 @@ describe('ContactForm', () => {
     expect(toggleContact).toHaveBeenCalledOnce();
   });
 
-  // TODO: Unskip together with the test above; the stub never dispatches ERROR.
-  it.skip('shows the retry state when sending fails and retries on request', async () => {
+  it('fakes a successful send without calling EmailJS when VITE_EMAILJS_FAKE is true', async () => {
+    vi.stubEnv('VITE_EMAILJS_FAKE', 'true');
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<ContactForm toggleContact={vi.fn()} />);
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await fillContactForm(user);
+
+    await user.click(screen.getByRole('button', { name: 'Send Message' }));
+
+    expect(await screen.findByText('Sending message...')).toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(
+      screen.getByRole('heading', { name: 'Message has been sent!' }),
+    ).toBeInTheDocument();
+    expect(sendEmailProd).not.toHaveBeenCalled();
+  });
+
+  it('shows the retry state when sending fails and retries on request', async () => {
     vi.mocked(sendEmailProd).mockImplementation((_form, dispatch) => {
       setTimeout(() => dispatch({ type: 'ERROR' }), 50);
     });

@@ -9,7 +9,8 @@ import { FormField } from './parts/FormField';
 import { MenuIconWrapper } from '../../Navigation/StyledNavigationElements';
 import { X } from 'react-feather';
 import { Header } from '../../Header/Header';
-//import { sendEmailProd } from './helpers/sendEmailProd';
+import { sendEmailProd } from './helpers/sendEmailProd';
+import { sendEmailFake } from './helpers/sendEmailFake';
 
 interface ContactFormProps {
   toggleContact: () => void;
@@ -140,15 +141,11 @@ export const ContactForm = (props: ContactFormProps) => {
       const formEl = event?.target as HTMLFormElement | undefined;
       if (!formEl) return;
       dispatch({ type: 'SUBMIT' });
-      /* sendEmailProd(formEl, dispatch); */
-      setTimeout(() => {
-        // eslint-disable-next-line no-constant-condition -- NOSONAR: temporary stub for ThankYouPage development
-        if (1 + 1 === 2) {
-          dispatch({ type: 'SUCCESS' });
-        } else {
-          dispatch({ type: 'ERROR' });
-        }
-      }, 2000);
+      if (import.meta.env.VITE_EMAILJS_FAKE === 'true') {
+        sendEmailFake(dispatch);
+      } else {
+        sendEmailProd(formEl, dispatch);
+      }
     }
   };
 
