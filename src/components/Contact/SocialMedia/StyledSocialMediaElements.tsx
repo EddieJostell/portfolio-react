@@ -1,7 +1,9 @@
 import styled from '@emotion/styled';
 import { motion } from 'framer-motion';
 
-export const StyledContainer = styled(motion.div)<{
+export const StyledContainer = styled(motion.div, {
+  shouldForwardProp: (prop) => !prop.startsWith('$'),
+})<{
   $icons?: boolean;
   $isDesktop?: boolean;
 }>(({ $icons, $isDesktop }) => ({
