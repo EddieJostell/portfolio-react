@@ -57,7 +57,7 @@ export const Commits: FC = () => {
   return (
     <StyledCommitsSection id='commits' aria-labelledby='commits-heading'>
       <StyledCommitsHeaderWrapper>
-        <GitCommit color='#d90429' size={40} />
+        <GitCommit color='#d90429' size={40} aria-hidden='true' />
         <StyledCommitsHeading id='commits-heading'>
           Selected Commits
         </StyledCommitsHeading>
