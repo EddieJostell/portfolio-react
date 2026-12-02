@@ -194,7 +194,7 @@ export const ProjectList: PortfolioItem[] = [
     ],
     link: 'https://www.coop.se',
     img: 'img/coop.JPG',
-    text: "Lead frontend developer for COOP's e-commerce site, one of Sweden's largest grocery retailers - built and maintained on ASP.NET/EPiServer with a TypeScript-driven frontend.",
+    text: "From 2018 to 2019, I was the lead frontend developer for COOP's e-commerce site. I built and maintained a TypeScript-based frontend on an ASP.NET/EPiServer platform.",
     featured: true,
   },
   {
