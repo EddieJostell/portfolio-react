@@ -1,30 +1,23 @@
-import '@testing-library/jest-dom';
 import { cleanup, configure } from '@testing-library/react';
-import '@testing-library/jest-dom';
-import 'vitest';
 import '@testing-library/jest-dom/vitest';
 import { afterEach } from 'vitest';
-// /C:/Projects/home/portfolio-react/config/setup.ts
-// Configure testing library
 
 // Mock IntersectionObserver with proper interface implementation
 class MockIntersectionObserver implements IntersectionObserver {
-  readonly root: Element | Document | null = null;
-  readonly rootMargin: string = '';
-  readonly thresholds: ReadonlyArray<number> = [];
-  readonly scrollMargin: string = '';
+  readonly root: Element | Document | null;
+  readonly rootMargin: string;
+  readonly thresholds: readonly number[];
+  readonly scrollMargin = '';
 
   constructor(
-    private callback: IntersectionObserverCallback,
+    _callback: IntersectionObserverCallback,
     options?: IntersectionObserverInit,
   ) {
-    if (options) {
-      this.root = options.root || null;
-      this.rootMargin = options.rootMargin || '0px';
-      this.thresholds = Array.isArray(options.threshold)
-        ? options.threshold
-        : [options.threshold || 0];
-    }
+    const threshold = options?.threshold ?? 0;
+
+    this.root = options?.root ?? null;
+    this.rootMargin = options?.rootMargin ?? '0px';
+    this.thresholds = Array.isArray(threshold) ? threshold : [threshold];
   }
 
   observe = vi.fn();
@@ -34,7 +27,7 @@ class MockIntersectionObserver implements IntersectionObserver {
 }
 
 // Assign the mock class to the global object
-Object.defineProperty(window, 'IntersectionObserver', {
+Object.defineProperty(globalThis, 'IntersectionObserver', {
   writable: true,
   configurable: true,
   value: MockIntersectionObserver,
@@ -47,4 +40,4 @@ afterEach(() => {
 });
 
 // Mocking global objects or functions if needed
-global.fetch = vi.fn();
+globalThis.fetch = vi.fn();
