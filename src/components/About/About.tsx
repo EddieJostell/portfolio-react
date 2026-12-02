@@ -12,6 +12,7 @@ import {
 import { useMediaQuery } from '../../utils/hooks';
 import { BiographyEntry } from '../../utils/data';
 import { useAbout } from '../../utils/siteData';
+import { Star } from 'react-feather';
 
 const AboutSection = styled('div')({
   display: 'flex',
@@ -75,11 +76,20 @@ const Biography = styled('div')({
   },
 });
 
+const BiographyTitleWrapper = styled('div')({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '10px',
+});
+
 const BiographyTitle = styled(Header)({
   '& h2': {
     fontFamily: 'Audiowide, Helvetica, Arial, sans-serif',
     marginTop: 0,
   },
+  width: 'auto',
+  fontSize: '2rem',
 });
 
 const BiographyBody = styled('div')({
@@ -164,13 +174,17 @@ export const About: FC = () => {
         <BoxContainer key='box-container' {...BoxContainerAnimation}>
           <Content>
             <Biography>
-              <BiographyTitle
-                title='About Me'
-                size='h2'
-                fullWidth
-                color='red'
-                textCenter
-              />
+              <BiographyTitleWrapper>
+                <Star color='red' size={40} aria-hidden='true' />
+                <BiographyTitle
+                  title='About Me'
+                  size='h2'
+                  fullWidth
+                  color='red'
+                  textCenter
+                />
+              </BiographyTitleWrapper>
+
               <BiographyBody>
                 {biography.map((entry: BiographyEntry) => (
                   <BiographyParagraph key={entry.id}>
