@@ -2,8 +2,48 @@ import { motion } from 'framer-motion';
 import { FC } from 'react';
 import { Container } from '../Container/Container';
 import { QuoteContent } from '../QuoteContent/QuoteContent';
-import './Home.scss';
 import { useMediaQuery } from '../../utils/hooks';
+import styled from '@emotion/styled';
+
+const StyledHomeWrapper = styled('div')({
+  position: 'relative',
+  width: '100%',
+  height: `calc(100vh - 2rem)`,
+});
+
+const StyledHomeBanner = styled('div')({
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+  paddingTop: '9.375rem',
+  fontFamily: 'Goldman, sans-serif',
+  color: '#d90429',
+
+  '@media (min-width: 768px)': {
+    paddingLeft: '6rem',
+    paddingTop: '18.75rem',
+    alignItems: 'flex-start',
+  },
+});
+
+const StyledHomeBannerName = styled('span')({
+  fontSize: '2rem',
+
+  '@media (min-width: 768px)': {
+    fontSize: '3rem',
+    width: 'auto',
+  },
+});
+const StyledHomeBannerWork = styled('span')({
+  fontSize: '1.5rem',
+  fontWeight: 'normal',
+  color: '#edf2f4',
+
+  '@media (min-width: 768px)': {
+    fontSize: '2rem',
+    width: 'auto',
+  },
+});
 
 export const Home: FC = () => {
   const mobileMaxWidth = useMediaQuery('(min-width: 767px)');
@@ -22,22 +62,22 @@ export const Home: FC = () => {
     return (
       <>
         <motion.div key='my-name' {...NameWorkAnimation}>
-          <span className='name'>{onlyName}</span>
+          <StyledHomeBannerName>{onlyName}</StyledHomeBannerName>
         </motion.div>
         <motion.div key='my-work' {...NameWorkAnimation}>
-          <span className='work'>{onlyWork}</span>
+          <StyledHomeBannerWork>{onlyWork}</StyledHomeBannerWork>
         </motion.div>
       </>
     );
   };
 
   return (
-    <div className='Home' id='home'>
+    <StyledHomeWrapper id='home'>
       <Container>
-        <div className='Home-banner'>{personalInfo()}</div>
+        <StyledHomeBanner>{personalInfo()}</StyledHomeBanner>
         {mobileMaxWidth && <QuoteContent />}
       </Container>
-    </div>
+    </StyledHomeWrapper>
   );
 };
 
