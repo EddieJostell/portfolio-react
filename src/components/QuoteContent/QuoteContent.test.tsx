@@ -86,19 +86,19 @@ describe('QuoteContent', () => {
     expect(content).toHaveStyle({
       width: '100%',
       position: 'absolute',
-      bottom: '1.25rem',
+      bottom: '20px',
       display: 'flex',
       flexDirection: 'column',
       color: '#edf2f4',
     });
     expect(quote).toHaveStyle({
-      fontSize: '1.25rem',
-      lineHeight: '1.75rem',
+      fontSize: '20px',
+      lineHeight: '28px',
     });
     expect(author).toHaveStyle({
       fontStyle: 'italic',
-      fontSize: '1.25rem',
-      lineHeight: '1.75rem',
+      fontSize: '20px',
+      lineHeight: '28px',
     });
   });
 

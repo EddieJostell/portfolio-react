@@ -55,7 +55,8 @@ describe('About', () => {
     expect(biographyBody).not.toBeNull();
     expect(profileFrame).not.toBeNull();
     expect(getComputedStyle(aboutSection!).display).toBe('flex');
-    expect(getComputedStyle(biographyBody!).fontSize).toBe('16px');
+    // jsdom's default 1024px viewport matches the min-width: 768px media query.
+    expect(getComputedStyle(biographyBody!).fontSize).toBe('24px');
     expect(getComputedStyle(profileFrame!).boxShadow).toContain(
       'rgba(0, 0, 0, 0.1)',
     );
