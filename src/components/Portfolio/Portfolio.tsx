@@ -130,7 +130,7 @@ export const Portfolio: FC = () => {
             </BgTitle>
           )}
           <PortfolioHeaderWrapper>
-            <Code color='#d90429' size={40} />
+            <Code color='red' size={40} aria-hidden='true' />
             <PortfolioListTitle
               title='Projects'
               size='h2'
