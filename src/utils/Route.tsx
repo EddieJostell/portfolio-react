@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { Home } from '../components/Home/Home';
 import { Portfolio } from '../components/Portfolio/Portfolio';
-import { Experiments } from '../components/Experiments/Experiments';
 import { Skills } from '../components/Skills/Skills';
 
 export interface RouteInfoItem {
@@ -20,11 +19,6 @@ export const RouteInfo: RouteInfoItem[] = [
     id: 2,
     path: '/Portfolio',
     element: <Portfolio />,
-  },
-  {
-    id: 3,
-    path: '/Experiments',
-    element: <Experiments />,
   },
   {
     id: 4,
