@@ -19,6 +19,8 @@ describe('Skills', () => {
       }),
     ).toBeInTheDocument();
 
+    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
     const list = screen.getByRole('list');
     const listItems = screen.getAllByRole('listitem');
     initialSiteData.skillsItem.forEach(({ skill }) => {
