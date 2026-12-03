@@ -96,11 +96,15 @@ const TechPill = styled('li')({
   backgroundColor: 'transparent',
   color: '#fff',
   padding: '5px 10px',
-  border: '1px solid #edf2f4',
+  border: '1px solid #d90429',
   borderRadius: '10px',
   marginRight: '5px',
   marginBottom: '5px',
   fontSize: '0.875rem',
+  background:
+    'radial-gradient(circle at 30% 25%, rgba(217, 4, 41, 0.22), rgba(217, 4, 41, 0.04) 48%, #111214 100%)',
+  boxShadow:
+    'inset 0 0 20px rgba(217, 4, 41, 0.08), 0 8px 20px rgba(0, 0, 0,  0.25)',
 });
 
 interface PortfolioContentProps {
