@@ -1,4 +1,6 @@
 import { FC } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import styled from '@emotion/styled';
 import { SkillsItem } from '../../utils/data';
 import { useSkills } from '../../utils/siteData';
@@ -39,7 +41,7 @@ const SkillsList = styled('ul')({
   flexWrap: 'wrap',
 });
 
-const SkillsListItem = styled('li')({
+const SkillsListItem = styled(motion.li)({
   width: '150px',
   height: '150px',
   position: 'relative',
@@ -54,11 +56,7 @@ const SkillsListItem = styled('li')({
   border: '1px solid #d90429',
   background:
     'radial-gradient(circle at 30% 25%, rgba(217, 4, 41, 0.22), rgba(217, 4, 41, 0.04) 48%, #111214 100%)',
-  boxShadow:
-    'inset 0 0 20px rgba(217, 4, 41, 0.08), 0 8px 20px rgba(0, 0, 0, 0.25)',
   textAlign: 'center',
-  transition:
-    'transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease',
   '&::before': {
     content: '""',
     position: 'absolute',
@@ -72,28 +70,38 @@ const SkillsListItem = styled('li')({
     padding: '0 12px',
     overflowWrap: 'anywhere',
   },
-  '@media (hover: hover)': {
-    '&:hover': {
-      transform: 'translateY(-4px)',
-      borderColor: '#ff264b',
-      boxShadow:
-        'inset 0 0 24px rgba(217, 4, 41, 0.16), 0 10px 24px rgba(217, 4, 41, 0.2)',
-    },
+});
+
+const getSkillItemVariants = (reduceMotion: boolean): Variants => ({
+  rest: {
+    y: 0,
+    borderColor: '#d90429',
+    boxShadow:
+      'inset 0 0 20px rgba(217, 4, 41, 0.08), 0 8px 20px rgba(0, 0, 0, 0.25)',
   },
-  '@media (prefers-reduced-motion: reduce)': {
-    transition: 'none',
-    '&:hover': {
-      transform: 'none',
-    },
+  hover: {
+    y: reduceMotion ? 0 : -4,
+    borderColor: '#ff264b',
+    boxShadow:
+      'inset 0 0 24px rgba(217, 4, 41, 0.16), 0 10px 24px rgba(217, 4, 41, 0.2)',
   },
 });
 
 export const Skills: FC = () => {
   const skills = useSkills();
+  const reduceMotion = useReducedMotion() ?? false;
+  const skillItemVariants = getSkillItemVariants(reduceMotion);
 
   const showSkills = () => {
     return skills.map((skill: SkillsItem) => (
-      <SkillsListItem key={skill.skill}>
+      <SkillsListItem
+        key={skill.skill}
+        variants={skillItemVariants}
+        initial='rest'
+        animate='rest'
+        whileHover='hover'
+        transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+      >
         <span>{skill.skill}</span>
       </SkillsListItem>
     ));
