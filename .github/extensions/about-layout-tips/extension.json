@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "portfolio-react-about-layout-tips",
+      "displayName": "About-layout: tips",
+      "description": "Shows structure and layout tips plus visual layout alternatives for the portfolio-react About section.",
+      "actions": [
+        {
+          "name": "list_tips",
+          "description": "Returns every About-section tip with its id, category, priority, title and done status."
+        },
+        {
+          "name": "set_tip_done",
+          "description": "Marks one tip as done or not done in the open canvas.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "tipId": { "type": "string", "description": "Tip id from list_tips." },
+              "done": { "type": "boolean" }
+            },
+            "required": ["tipId", "done"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_layouts",
+          "description": "Returns the visual layout alternatives for the About section, with pros, cons, CSS grid snippet and which one the user marked as favorite."
+        },
+        {
+          "name": "set_favorite_layout",
+          "description": "Marks one layout alternative as the favorite, or clears it with layoutId null.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "layoutId": { "type": ["string", "null"], "description": "Layout id from list_layouts, or null to clear." }
+            },
+            "required": ["layoutId"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}
