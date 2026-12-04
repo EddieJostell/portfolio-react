@@ -41,10 +41,11 @@ const BoxContainer = styled(motion.div)({
   flexDirection: 'column',
   marginTop: '30px',
   paddingTop: '10px',
+  border: '1px solid #d90429',
 
-  '@media (min-width: 768px)': {
+  /*  '@media (min-width: 768px)': {
     flexDirection: 'row',
-  },
+  }, */
 });
 
 const Content = styled('div')({
@@ -96,6 +97,15 @@ const BiographyBody = styled('div')({
   fontSize: '16px',
   width: '100%',
   paddingRight: '10px',
+
+  '@media (min-width: 768px)': {
+    fontSize: '24px',
+  },
+});
+
+const BiographyIntro = styled('p')({
+  fontSize: '16px',
+  margin: '0 0 1em 0',
 
   '@media (min-width: 768px)': {
     fontSize: '24px',
@@ -173,6 +183,16 @@ export const About: FC = () => {
         )}
         <BoxContainer key='box-container' {...BoxContainerAnimation}>
           <Content>
+            <ProfileFrame
+              href='https://www.linkedin.com/in/eddiejostell/'
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              {mobileMaxWidth && (
+                <PhotoLayer key='layer' {...PhotoLayerAnimation} />
+              )}
+              <ProfileImage src={'/KELEDW.jpg'} alt='profile' />
+            </ProfileFrame>
             <Biography>
               <BiographyTitleWrapper>
                 <Star color='red' size={40} aria-hidden='true' />
@@ -186,6 +206,7 @@ export const About: FC = () => {
               </BiographyTitleWrapper>
 
               <BiographyBody>
+                <BiographyIntro></BiographyIntro>
                 {biography.map((entry: BiographyEntry) => (
                   <BiographyParagraph key={entry.id}>
                     {entry.text}
@@ -202,20 +223,9 @@ export const About: FC = () => {
                   </BiographyParagraph>
                 ))}
               </BiographyBody>
-              <Skills />
             </Biography>
-
-            <ProfileFrame
-              href='https://www.linkedin.com/in/eddiejostell/'
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              {mobileMaxWidth && (
-                <PhotoLayer key='layer' {...PhotoLayerAnimation} />
-              )}
-              <ProfileImage src={'/KELEDW.jpg'} alt='profile' />
-            </ProfileFrame>
           </Content>
+          <Skills />
         </BoxContainer>
       </Container>
     </AboutSection>
